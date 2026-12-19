@@ -1,4 +1,14 @@
 <!DOCTYPE html>
+<!--
+ATIVAÇÃO DO CONTADOR:
+1. No Firebase, crie/abra um projeto e ative o Realtime Database.
+2. Copie a configuração do app Web e substitua os valores COLE_SUA_API_KEY / SEU_PROJETO etc.
+3. O banco usa o caminho galeriaVisitas e precisa permitir leitura e gravação para este contador.
+   Não deixe regras públicas de gravação em um site importante sem proteção contra abuso;
+   para produção, o ideal é validar as visitas por Cloud Function/App Check.
+4. A identificação impede repetição no mesmo navegador enquanto os dados do navegador forem mantidos.
+   Não identifica a mesma pessoa em aparelhos ou navegadores diferentes.
+-->
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -323,9 +333,21 @@
 
         .background-animation {
             background:
-                radial-gradient(ellipse at 20% 20%, #351052 0%, transparent 45%),
-                radial-gradient(ellipse at 80% 80%, #260b42 0%, transparent 45%),
-                linear-gradient(135deg, #080510, #10091e 55%, #080510);
+                radial-gradient(ellipse at 18% 22%, rgba(147, 51, 234, .38) 0%, transparent 42%),
+                radial-gradient(ellipse at 82% 78%, rgba(192, 38, 211, .25) 0%, transparent 44%),
+                radial-gradient(ellipse at 50% 50%, #1b0b2c 0%, #10091e 55%, #080510 100%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Fundo permanece visível atrás da introdução e da galeria */
+        #intro-screen, #gallery-screen {
+            z-index: 2;
+            background: transparent;
+        }
+
+        #gallery-screen {
+            background: linear-gradient(180deg, rgba(8, 5, 16, .12), rgba(8, 5, 16, .28));
         }
 
         .big-star {
@@ -337,6 +359,25 @@
             background: #a855f7 !important;
             box-shadow: 0 0 35px #a855f7;
             filter: blur(8px);
+        }
+
+        #intro-screen h1 {
+            text-shadow: 0 0 18px rgba(192, 132, 252, .65);
+        }
+
+        #gallery-screen > * {
+            position: relative;
+        }
+
+        #gallery-screen::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(168, 85, 247, .12), transparent 28%),
+                radial-gradient(circle at 88% 72%, rgba(232, 121, 249, .10), transparent 30%);
         }
 
         .container-letreiro-wrs {
@@ -637,7 +678,90 @@
         </footer>
     </div>
 
+    <!-- Firebase Realtime Database: contador compartilhado em tempo real -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
     <script>
+        // COLE AQUI AS CONFIGURAÇÕES DO SEU PROJETO FIREBASE
+        // Firebase Console > Configurações do projeto > Seus apps > Configuração do SDK.
+        const firebaseConfig = {
+            apiKey: "COLE_SUA_API_KEY",
+            authDomain: "SEU_PROJETO.firebaseapp.com",
+            databaseURL: "https://SEU_PROJETO-default-rtdb.firebaseio.com",
+            projectId: "SEU_PROJETO",
+            storageBucket: "SEU_PROJETO.appspot.com",
+            messagingSenderId: "SEU_SENDER_ID",
+            appId: "SEU_APP_ID"
+        };
+
+        let bancoVisitas = null;
+        let contadorListenerAtivo = false;
+        let contadorConfigurado = false;
+
+        function obterIdVisitante() {
+            const chave = "wrs_galeria_visitante_id";
+            let id;
+            try { id = localStorage.getItem(chave); } catch (e) { id = null; }
+            if (!id) {
+                id = (window.crypto && crypto.randomUUID)
+                    ? crypto.randomUUID()
+                    : "v-" + Date.now().toString(36) + Math.random().toString(36).slice(2);
+                try { localStorage.setItem(chave, id); } catch (e) { /* armazenamento bloqueado */ }
+            }
+            return id;
+        }
+
+        function iniciarContadorEmTempoReal() {
+            const display = document.getElementById('count-number');
+            if (contadorListenerAtivo) return;
+
+            try {
+                if (!firebaseConfig.apiKey || firebaseConfig.apiKey === "COLE_SUA_API_KEY" ||
+                    !firebaseConfig.databaseURL || firebaseConfig.databaseURL.includes("SEU_PROJETO")) {
+                    display.innerText = "CONFIG";
+                    console.warn("Configure o firebaseConfig para ativar o contador compartilhado.");
+                    return;
+                }
+
+                if (!contadorConfigurado) {
+                    firebase.initializeApp(firebaseConfig);
+                    bancoVisitas = firebase.database().ref("galeriaVisitas");
+                    contadorConfigurado = true;
+                }
+
+                const visitanteId = obterIdVisitante();
+                contadorListenerAtivo = true;
+
+                // Atualiza automaticamente o número em todos os navegadores conectados.
+                bancoVisitas.child("count").on("value", snapshot => {
+                    const total = Number(snapshot.val() || 0);
+                    display.innerText = total.toString().padStart(5, '0');
+                }, error => {
+                    console.error("Erro ao acompanhar contador:", error);
+                    display.innerText = "ERRO";
+                });
+
+                // A transação evita somar duas vezes se o mesmo navegador entrar novamente.
+                bancoVisitas.transaction(dados => {
+                    dados = dados || { count: 0, visitors: {} };
+                    dados.visitors = dados.visitors || {};
+                    if (dados.visitors[visitanteId]) return;
+                    dados.visitors[visitanteId] = true;
+                    dados.count = Number(dados.count || 0) + 1;
+                    return dados;
+                }).catch(error => {
+                    console.error("Não foi possível registrar a visita:", error);
+                    display.innerText = "ERRO";
+                    contadorListenerAtivo = false;
+                });
+            } catch (error) {
+                console.error("Falha ao iniciar contador:", error);
+                display.innerText = "ERRO";
+                contadorListenerAtivo = false;
+            }
+        }
+
         // CONFIGURAÇÃO DO PLAYER E PLAYLIST
         const playlist = [
             {
@@ -688,18 +812,9 @@
 
         loadTrack(currentTrack);
 
-        // CONFIGURAÇÃO DO CONTADOR (CHAVE ÚNICA)
-        const ID_VISITAS = "wrs_galeria_v1_2026_final";
-
-        async function carregarContadores() {
-            try {
-                const resV = await fetch(`https://api.counterapi.dev/v1/wrs-galeria/${ID_VISITAS}/up`);
-                const dataV = await resV.json();
-                document.getElementById('count-number').innerText = (dataV.count || dataV.value).toString().padStart(5, '0');
-            } catch(e) {
-                console.error("Erro ao carregar contador:", e);
-                document.getElementById('count-number').innerText = "00001";
-            }
+        // CONTADOR DE VISITAS COMPARTILHADO E EM TEMPO REAL (FIREBASE)
+        function carregarContadores() {
+            iniciarContadorEmTempoReal();
         }
 
         function showAlert(e) {

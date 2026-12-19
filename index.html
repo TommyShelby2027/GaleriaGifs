@@ -13,7 +13,7 @@
             height: 100%;
             overflow: hidden;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #000022; 
+            background-color: #000022;
             user-select: none;
             -webkit-user-select: none;
             -moz-user-select: none;
@@ -108,7 +108,7 @@
             border-radius: 12px;
             border: 2px solid #007bff;
             overflow: hidden;
-            background: #001133; 
+            background: #001133;
             display: flex;
             align-items: center;
             box-shadow: 0 0 20px rgba(0, 123, 255, 0.3);
@@ -178,7 +178,7 @@
             border-radius: 4px;
             font-weight: bold;
             margin-bottom: 15px;
-            overflow: hidden; 
+            overflow: hidden;
             white-space: nowrap;
             position: relative;
             display: flex;
@@ -187,7 +187,7 @@
         .animated-bar span {
             display: inline-block;
             color: #000;
-            animation: marquee-dynamic 12s linear infinite; 
+            animation: marquee-dynamic 12s linear infinite;
             will-change: transform;
         }
 
@@ -223,7 +223,7 @@
             transition: 0.3s;
         }
         .play-btn:hover { background: #007bff; transform: scale(1.1); }
-        
+
         .track-info {
             flex-grow: 1;
             color: #001133;
@@ -247,7 +247,7 @@
         }
 
         .neon-footer-text {
-            font-size: 0.9em; 
+            font-size: 0.9em;
             font-weight: normal;
             text-transform: uppercase;
             letter-spacing: 1.5px;
@@ -302,13 +302,187 @@
         .gif-item:hover { box-shadow: 0 0 20px #00c6ff; transform: translateY(-5px); }
         .gif-item img { width: 100%; border-radius: 3px; }
 
-        .info-box { 
-            background: rgba(0, 123, 255, 0.15); 
-            border: 1px solid rgba(255,255,255,0.2); 
+        .info-box {
+            background: rgba(0, 123, 255, 0.15);
+            border: 1px solid rgba(255,255,255,0.2);
             padding: 15px; border-radius: 8px; transition: 0.3s ease; text-align: left;
         }
         .info-box:hover { box-shadow: 0 0 20px #00c6ff; transform: translateY(-5px); background: rgba(0, 123, 255, 0.25); }
         .info-box h3 { border-bottom: 1px solid #007bff; color: #00c6ff; margin-top: 0; }
+
+        /* ===== NOVO VISUAL: ROXO NEON ===== */
+        :root {
+            --cor-fundo: #080510;
+            --roxo: #9333ea;
+            --lilas: #c084fc;
+            --rosa: #e879f9;
+            --brilho: rgba(168, 85, 247, .55);
+        }
+
+        body, html { background: #080510; color: #fff; }
+
+        .background-animation {
+            background:
+                radial-gradient(ellipse at 20% 20%, #351052 0%, transparent 45%),
+                radial-gradient(ellipse at 80% 80%, #260b42 0%, transparent 45%),
+                linear-gradient(135deg, #080510, #10091e 55%, #080510);
+        }
+
+        .big-star {
+            background: #f5d0fe;
+            box-shadow: 0 0 12px #e879f9, 0 0 28px #a855f7;
+        }
+
+        .floating-light {
+            background: #a855f7 !important;
+            box-shadow: 0 0 35px #a855f7;
+            filter: blur(8px);
+        }
+
+        .container-letreiro-wrs {
+            background: linear-gradient(120deg, #160b2b, #301052, #160b2b);
+            border: 2px solid #c084fc;
+            box-shadow: 0 0 15px #9333ea, inset 0 0 20px #6b21a8;
+            border-radius: 18px;
+        }
+
+        .texto-letreiro-wrapper span { text-shadow: 0 0 10px #c084fc, 0 0 25px #9333ea; }
+
+        .gradient-text-anim {
+            background: linear-gradient(270deg, #fff, #e9d5ff, #c084fc, #f0abfc, #fff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 9px #9333ea);
+        }
+
+        .gradient-btn-anim {
+            background: linear-gradient(135deg, #9333ea, #c026d3, #7e22ce);
+            background-size: 300% 300%;
+            color: white;
+            border: 1px solid #e9d5ff;
+            border-radius: 12px;
+            box-shadow: 0 0 12px rgba(147, 51, 234, .5);
+            animation: gradientMove 6s ease infinite;
+        }
+
+        .gradient-btn-anim:hover {
+            box-shadow: 0 0 15px #c084fc, 0 0 35px #9333ea;
+            transform: translateY(-3px) scale(1.04);
+        }
+
+        #btn-entrar {
+            border: 2px solid #e9d5ff;
+            border-radius: 50%;
+            background: radial-gradient(circle, #c026d3, #6b21a8);
+            box-shadow: 0 0 20px #a855f7, 0 0 55px rgba(192, 38, 211, .6);
+        }
+
+        .animated-bar {
+            background: linear-gradient(90deg, #6b21a8, #c026d3, #9333ea);
+            box-shadow: 0 0 15px rgba(168, 85, 247, .4);
+            border: 1px solid #d8b4fe;
+        }
+
+        .animated-bar span { color: white; text-shadow: 0 0 8px #fff; }
+
+        .wrs-music-player {
+            background: linear-gradient(120deg, #1b0b2c, #6b21a8, #301052);
+            border: 1px solid #d8b4fe;
+            border-radius: 18px;
+            box-shadow: 0 0 18px rgba(168, 85, 247, .55);
+        }
+
+        .play-btn {
+            background: #160b2b;
+            color: #f5d0fe;
+            border: 1px solid #c084fc;
+            box-shadow: 0 0 8px rgba(168, 85, 247, .4);
+        }
+
+        .play-btn:hover {
+            background: #c026d3;
+            color: white;
+            box-shadow: 0 0 18px #e879f9;
+        }
+
+        .track-info { color: white; text-shadow: 0 0 8px #c084fc; }
+        .volume-slider { accent-color: #e879f9; }
+
+        .profile-frame {
+            border: 3px solid #d8b4fe;
+            box-shadow: 0 0 18px #9333ea, 0 0 38px rgba(192, 38, 211, .5);
+        }
+
+        .gif-item {
+            background: linear-gradient(145deg, rgba(45, 17, 69, .95), rgba(19, 8, 32, .95));
+            border: 1px solid rgba(192, 132, 252, .45);
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(147, 51, 234, .15);
+            overflow: hidden;
+        }
+
+        .gif-item:hover {
+            border-color: #e879f9;
+            box-shadow: 0 0 15px #9333ea, 0 0 30px rgba(232, 121, 249, .4);
+            transform: translateY(-6px);
+        }
+
+        .gif-item img { border-radius: 8px; }
+
+        .info-box {
+            background: linear-gradient(145deg, rgba(66, 25, 94, .65), rgba(24, 10, 39, .9));
+            border: 1px solid rgba(192, 132, 252, .5);
+            border-radius: 14px;
+            box-shadow: 0 0 12px rgba(147, 51, 234, .2);
+        }
+
+        .info-box:hover {
+            background: rgba(91, 33, 138, .65);
+            box-shadow: 0 0 18px #9333ea, 0 0 30px rgba(232, 121, 249, .3);
+        }
+
+        .info-box h3 {
+            color: #e9d5ff;
+            border-bottom-color: #c026d3;
+            text-shadow: 0 0 8px #9333ea;
+        }
+
+        .neon-footer-text {
+            background: linear-gradient(270deg, #fff, #c084fc, #e879f9, #fff);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 8px #a855f7);
+        }
+
+        #custom-alert {
+            background: rgba(25, 8, 40, .97);
+            border: 2px solid #c084fc;
+            box-shadow: 0 0 25px #9333ea;
+            border-radius: 16px;
+        }
+
+        #visit-counter {
+            background: rgba(18, 7, 30, .95) !important;
+            border-color: #c084fc !important;
+            box-shadow: 0 0 14px rgba(147, 51, 234, .6) !important;
+        }
+
+        #visit-counter span:first-child { color: #e879f9 !important; }
+        #count-number { text-shadow: 0 0 8px #c084fc !important; }
+
+        @media (max-width: 600px) {
+            #intro-screen h1 { font-size: 2.5em !important; text-align: center; }
+            #btn-entrar { width: 115px; height: 115px; }
+            .profile-frame { width: 150px; height: 150px; }
+            .wrs-music-player { flex-wrap: wrap; border-radius: 16px; justify-content: center; }
+            .track-info { min-width: 100%; text-align: center; }
+            .container-letreiro-wrs { height: 75px; }
+            .texto-letreiro-wrapper span { font-size: 1.6em; }
+        }
     </style>
 </head>
 <body oncontextmenu="return showAlert(event)">
@@ -347,7 +521,6 @@
         </div>
 
         <div id="section-home" class="content-section active">
-            
             <div class="wrs-music-player">
                 <div class="player-controls">
                     <button class="play-btn" id="music-prev">«</button>
@@ -467,9 +640,14 @@
     <script>
         // CONFIGURAÇÃO DO PLAYER E PLAYLIST
         const playlist = [
-            { name: "Eminem - You dont know", url: "https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1" },
-            { name: "The Sound of Silence – Rising to the Night", url: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1" },
-            { name: "Desireless - Voyage Voyage", url: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=0yenl8sh&raw=1" }
+            {
+                name: "Avicii - Without You (Sound Rush Hardstyle Bootleg",
+                url: "https://www.dropbox.com/scl/fi/aegixxxxvyy4io0nbkky4/Avicii-Without-You-Sound-Rush-Hardstyle-Bootleg-MP3_128K.mp3?rlkey=cdz4nel7sd6yei8r3b4nm8r58&st=2ldonj76&raw=1"
+            },
+            {
+                name: "Billie Eilish - Bad Guy (Tiesto Remix)",
+                url: "https://www.dropbox.com/scl/fi/5egzcbhoow3h4u0csxp5s/Billie-Eilish-Bad-Guy-Ti-sto-Remix.mp3?rlkey=2p7vsfo6lv8oxmis7iv1nih2f&st=2ldonj76&raw=1"
+            }
         ];
 
         let currentTrack = 0;
@@ -483,18 +661,27 @@
         }
 
         playPauseBtn.onclick = () => {
-            if (audio.paused) { audio.play(); playPauseBtn.innerText = "||"; }
-            else { audio.pause(); playPauseBtn.innerText = "▶"; }
+            if (audio.paused) {
+                audio.play();
+                playPauseBtn.innerText = "||";
+            } else {
+                audio.pause();
+                playPauseBtn.innerText = "▶";
+            }
         };
 
         document.getElementById('music-next').onclick = () => {
             currentTrack = (currentTrack + 1) % playlist.length;
-            loadTrack(currentTrack); audio.play(); playPauseBtn.innerText = "||";
+            loadTrack(currentTrack);
+            audio.play();
+            playPauseBtn.innerText = "||";
         };
 
         document.getElementById('music-prev').onclick = () => {
             currentTrack = (currentTrack - 1 + playlist.length) % playlist.length;
-            loadTrack(currentTrack); audio.play(); playPauseBtn.innerText = "||";
+            loadTrack(currentTrack);
+            audio.play();
+            playPauseBtn.innerText = "||";
         };
 
         document.getElementById('music-volume').oninput = (e) => audio.volume = e.target.value;
@@ -502,7 +689,7 @@
         loadTrack(currentTrack);
 
         // CONFIGURAÇÃO DO CONTADOR (CHAVE ÚNICA)
-        const ID_VISITAS = "wrs_galeria_v1_2026_final"; 
+        const ID_VISITAS = "wrs_galeria_v1_2026_final";
 
         async function carregarContadores() {
             try {
@@ -537,16 +724,20 @@
         const sections = document.querySelectorAll('.content-section');
 
         document.getElementById('btn-entrar').onclick = () => {
+            // Inicia a música diretamente no clique do usuário
+            audio.play().then(() => {
+                playPauseBtn.innerText = "||";
+            }).catch(err => {
+                console.log("Não foi possível iniciar a música:", err);
+            });
+
             intro.style.opacity = '0';
-            setTimeout(() => { 
-                intro.style.display = 'none'; 
+
+            setTimeout(() => {
+                intro.style.display = 'none';
                 gallery.classList.add('active');
                 updateMarqueeProperties();
                 carregarContadores();
-                
-                audio.play().then(() => {
-                    playPauseBtn.innerText = "||";
-                }).catch(err => console.log("Autoplay bloqueado pelo navegador, aguardando interação."));
             }, 1000);
         };
 
@@ -574,6 +765,7 @@
                 span.style.setProperty('--marquee-end', '-' + textWidth + 'px');
             });
         }
+
         window.addEventListener('resize', updateMarqueeProperties);
     </script>
 </body>
